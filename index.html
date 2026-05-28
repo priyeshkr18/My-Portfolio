@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Portfolio of Priyesh Choudhary - Security Researcher and Full Stack Engineer." />
+	<meta name="theme-color" content="#050505" />
+	<title>Priyesh Choudhary — Portfolio</title>
+
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; 
+    script-src 'self' 'unsafe-inline'; 
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+    font-src 'self' https://fonts.gstatic.com; 
+    img-src 'self' data: https://img.icons8.com https://i.ytimg.com; 
+    object-src 'none'; base-uri 'self'; form-action 'self';">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;800;900&family=JetBrains+Mono:wght@300;400;700&display=swap"
+		rel="stylesheet">
+
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+	<!-- ========== CANVAS EFFECTS ========== -->
+	<canvas id="matrix-canvas"></canvas>
+	<div class="noise-overlay"></div>
+
+	<!-- ========== CUSTOM CURSOR ========== -->
+	<div id="cursor-dot"></div>
+	<div id="cursor-ring"></div>
+	<div id="cursor-trail-container"></div>
+
+	<!-- ========== PRELOADER ========== -->
+	<div id="preloader">
+		<div class="preloader-inner">
+			<div class="preloader-logo">P<span class="dot">.</span>SEC</div>
+			<div class="preloader-bar">
+				<div class="preloader-fill"></div>
+			</div>
+			<div class="preloader-text" id="preloader-text">INITIALIZING...</div>
+		</div>
+	</div>
+
+	<!-- ========== NAVIGATION ========== -->
+	<nav class="nav" id="main-nav">
+		<div class="nav-logo">P<span class="dot">.</span>SEC</div>
+		<div class="nav-links">
+			<a href="#about" class="nav-link">About</a>
+			<a href="#projects" class="nav-link">Projects</a>
+			<a href="#books" class="nav-link">Books</a>
+			<a href="#thoughts" class="nav-link">Thoughts</a>
+			<a href="#roadmap" class="nav-link">Roadmap</a>
+		</div>
+		<a href="PriyeshChoudhary.pdf" target="_blank" class="nav-resume">Resume ↗</a>
+		<button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+			<span></span><span></span><span></span>
+		</button>
+	</nav>
+
+	<!-- ========== MOBILE MENU ========== -->
+	<div class="mobile-menu" id="mobile-menu">
+		<a href="#about" class="mobile-link">About</a>
+		<a href="#projects" class="mobile-link">Projects</a>
+		<a href="#books" class="mobile-link">Books</a>
+		<a href="#thoughts" class="mobile-link">Thoughts</a>
+		<a href="#roadmap" class="mobile-link">Roadmap</a>
+	</div>
+
+	<!-- ========== HERO SECTION ========== -->
+	<section class="hero" id="hero">
+		<div class="hero-content">
+			<div class="hero-badge reveal-up">
+				<span class="badge-dot"></span>
+				Top 3% on TryHackMe
+			</div>
+
+			<h1 class="hero-name reveal-up" id="nameWrap" tabindex="0">
+				<span class="name-glitch" data-text="Priyesh Choudhary">Priyesh Choudhary</span>
+			</h1>
+
+			<div class="hero-role reveal-up">
+				<span class="static-role">I am a </span>
+				<span class="dynamic-role" id="typewriter-role"></span>
+				<span class="cursor-blink">|</span>
+			</div>
+
+			<p class="hero-tagline reveal-up">
+				Securing digital frontiers through offensive security research &amp; red team operations.
+			</p>
+
+			<div class="hero-actions reveal-up">
+				<a href="#about" class="btn-primary">Explore Profile</a>
+				<a href="#thoughts" class="btn-ghost">Read Thoughts</a>
+			</div>
+
+			<div class="hero-stats reveal-up">
+				<div class="stat">
+					<span class="stat-num" data-target="3">0</span>
+					<span class="stat-sym">%</span>
+					<span class="stat-label">TryHackMe</span>
+				</div>
+				<div class="stat-divider"></div>
+				<div class="stat">
+					<span class="stat-num" data-target="8">0</span>
+					<span class="stat-sym">+</span>
+					<span class="stat-label">Certifications</span>
+				</div>
+				<div class="stat-divider"></div>
+				<div class="stat">
+					<span class="stat-num" data-target="2">0</span>
+					<span class="stat-sym">+</span>
+					<span class="stat-label">Projects</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="hero-visual">
+			<div class="avatar-wrap">
+				<div class="avatar-ring ring-1"></div>
+				<div class="avatar-ring ring-2"></div>
+				<div class="avatar-ring ring-3"></div>
+				<div class="avatar-img">
+					<img src="heroo.png" alt="Priyesh Choudhary" width="220" height="220" loading="eager" />
+				</div>
+				<div class="avatar-orbit">
+					<div class="orbit-dot" style="--delay:0s; --radius:120px;"></div>
+					<div class="orbit-dot" style="--delay:-2s; --radius:120px;"></div>
+					<div class="orbit-dot" style="--delay:-4s; --radius:120px;"></div>
+				</div>
+				<div class="avatar-status">
+					<span class="status-dot"></span>
+					Available for hire
+				</div>
+			</div>
+		</div>
+
+		<div class="scroll-indicator">
+			<span>Scroll</span>
+			<div class="scroll-line"></div>
+		</div>
+	</section>
+
+	<!-- ========== MAIN CONTENT ========== -->
+	<main class="main-wrap">
+
+		<!-- ========== ABOUT SECTION ========== -->
+		<section class="section" id="about">
+			<div class="section-header reveal-up">
+				<span class="section-tag">01 — ABOUT</span>
+				<h2 class="section-title">Who I Am</h2>
+			</div>
+
+			<div class="about-grid">
+				<div class="about-text reveal-left">
+					<p class="about-lead">
+						Cybersecurity student &amp; Full-Stack Developer obsessed with offensive security and red teaming.
+					</p>
+					<p class="about-body">
+						I break systems to understand how to defend them. Ranked <strong>Top 3%</strong> on TryHackMe,
+						I specialize in penetration testing, adversary simulation, and secure backend architecture.
+					</p>
+					<div class="about-tags">
+						<span class="tag">Pen Testing</span>
+						<span class="tag">Red Teaming</span>
+						<span class="tag">SIEM/SOC</span>
+						<span class="tag">Secure Dev</span>
+						<span class="tag">DSA</span>
+						<span class="tag">ML × Security</span>
+					</div>
+				</div>
+
+				<div class="skills-panel reveal-right">
+					<div class="skill-bar-wrap">
+						<div class="skill-item">
+							<span class="skill-name">Penetration Testing</span>
+							<span class="skill-pct">88%</span>
+							<div class="skill-track">
+								<div class="skill-fill" data-w="88"></div>
+							</div>
+						</div>
+						<div class="skill-item">
+							<span class="skill-name">Python / Scripting</span>
+							<span class="skill-pct">82%</span>
+							<div class="skill-track">
+								<div class="skill-fill" data-w="82"></div>
+							</div>
+						</div>
+						<div class="skill-item">
+							<span class="skill-name">SIEM / SOC Ops</span>
+							<span class="skill-pct">75%</span>
+							<div class="skill-track">
+								<div class="skill-fill" data-w="75"></div>
+							</div>
+						</div>
+						<div class="skill-item">
+							<span class="skill-name">Network Security</span>
+							<span class="skill-pct">80%</span>
+							<div class="skill-track">
+								<div class="skill-fill" data-w="80"></div>
+							</div>
+						</div>
+						<div class="skill-item">
+							<span class="skill-name">Secure Backend Dev</span>
+							<span class="skill-pct">72%</span>
+							<div class="skill-track">
+								<div class="skill-fill" data-w="72"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Certifications -->
+			<div class="certs-row reveal-up">
+				<div class="certs-label">Certifications</div>
+				<div class="certs-scroll">
+					<div class="cert-chip" onclick="openCert('A.pdf')">Junior Pentester — THM</div>
+					<div class="cert-chip" onclick="openCert('B.pdf')">CompTIA PenTest+ — THM</div>
+					<div class="cert-chip" onclick="openCert('WP.pdf')">Web Pentester</div>
+					<div class="cert-chip" onclick="openCert('Linux.pdf')">Linux Fundamentals — TCM</div>
+					<div class="cert-chip" onclick="openCert('CS101.pdf')">Cyber Security 101 — THM</div>
+					<div class="cert-chip" onclick="openCert('PS.pdf')">Pre Security — THM</div>
+					<div class="cert-chip" onclick="openCert('Bits.pdf')">Bits &amp; Bytes — Google</div>
+					<div class="cert-chip" onclick="openCert('certs/nptel-networking.pdf')">Networking — NPTEL</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ========== PROJECTS SECTION ========== -->
+		<section class="section" id="projects">
+			<div class="section-header reveal-up">
+				<span class="section-tag">02 — PROJECTS</span>
+				<h2 class="section-title">Technical Work</h2>
+			</div>
+
+			<div class="projects-grid">
+				<div class="project-card reveal-up" tabindex="0">
+					<div class="project-card-top">
+						<div class="project-number">01</div>
+						<span class="project-tag">Cybersecurity</span>
+					</div>
+					<h3 class="project-name">SIEM &amp; EDR Simulation</h3>
+					<p class="project-desc">
+						Custom security monitoring environment with event log aggregation, real-time alerting, and endpoint
+						telemetry analysis.
+					</p>
+					<div class="project-stack">
+						<span>Elasticsearch</span>
+						<span>Sysmon</span>
+						<span>Wazuh</span>
+					</div>
+					<a href="https://github.com/priyeshkr18/siem-edr-simulation" target="_blank" class="project-link">
+						View on GitHub ↗
+					</a>
+					<div class="project-card-glow"></div>
+				</div>
+
+				<div class="project-card reveal-up" tabindex="0" style="--delay:.1s">
+					<div class="project-card-top">
+						<div class="project-number">02</div>
+						<span class="project-tag">Systems</span>
+					</div>
+					<h3 class="project-name">CPU Scheduling Algorithms</h3>
+					<p class="project-desc">
+						Programmatic implementation of FCFS, SJF, and Round Robin scheduling in Python, demonstrating low-level
+						process management.
+					</p>
+					<div class="project-stack">
+						<span>Python</span>
+						<span>Operating Systems</span>
+					</div>
+					<a href="https://github.com/priyeshkr18/cpu-scheduler" target="_blank" class="project-link">
+						View on GitHub ↗
+					</a>
+					<div class="project-card-glow"></div>
+				</div>
+
+				<div class="project-card reveal-up coming-soon-card" tabindex="0" style="--delay:.2s">
+					<div class="project-card-top">
+						<div class="project-number">03</div>
+						<span class="project-tag coming">Coming Soon</span>
+					</div>
+					<h3 class="project-name">Red Team Toolkit</h3>
+					<p class="project-desc">
+						Automated adversary simulation scripts for privilege escalation, lateral movement, and C2 simulation in lab
+						environments.
+					</p>
+					<div class="project-stack">
+						<span>Python</span>
+						<span>Bash</span>
+						<span>Metasploit</span>
+					</div>
+					<div class="project-card-glow"></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ========== BOOKS SECTION ========== -->
+		<section class="section" id="books">
+			<div class="section-header reveal-up">
+				<span class="section-tag">03 — READING LIST</span>
+				<h2 class="section-title">Books I Recommend</h2>
+				<p class="section-sub">Curated reads that shaped how I think about security, code, and the world.</p>
+			</div>
+
+			<div class="books-grid" id="books-feed">
+				<!-- Books are rendered by JS from localStorage / seed data -->
+			</div>
+
+			<!-- Admin: Add Book (hidden, reveal with secret key) -->
+			<div class="admin-panel" id="admin-books" style="display:none;">
+				<div class="admin-header">
+					<span class="admin-badge">ADMIN — BOOKS</span>
+				</div>
+				<div class="admin-fields">
+					<input class="terminal-input" id="book-title" type="text" placeholder="Book Title" autocomplete="off" />
+					<input class="terminal-input" id="book-author" type="text" placeholder="Author" autocomplete="off" />
+					<input class="terminal-input" id="book-cover" type="text" placeholder="Cover Image URL (optional)"
+						autocomplete="off" />
+					<textarea class="terminal-input" id="book-review" rows="3"
+						placeholder="Your short take / why you recommend it..."></textarea>
+					<div class="admin-row">
+						<select class="terminal-input" id="book-genre" style="flex:1;">
+							<option value="Security">Security</option>
+							<option value="Programming">Programming</option>
+							<option value="Philosophy">Philosophy</option>
+							<option value="Psychology">Psychology</option>
+							<option value="Science">Science</option>
+							<option value="Business">Business</option>
+						</select>
+						<select class="terminal-input" id="book-rating" style="flex:1;">
+							<option value="5">★★★★★</option>
+							<option value="4">★★★★☆</option>
+							<option value="3">★★★☆☆</option>
+						</select>
+					</div>
+					<button class="admin-submit-btn" onclick="publishBook()">+ Add Book</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ========== THOUGHTS / POSTS SECTION ========== -->
+		<section class="section" id="thoughts">
+			<div class="section-header reveal-up">
+				<span class="section-tag">04 — INTEL FEED</span>
+				<h2 class="section-title">My Thoughts</h2>
+				<p class="section-sub">Security insights, learnings, and raw observations.</p>
+			</div>
+
+			<div class="thoughts-feed" id="thoughts-feed">
+				<!-- Posts rendered by JS -->
+			</div>
+
+			<!-- Admin: Add Post (hidden) -->
+			<div class="admin-panel" id="admin-thoughts" style="display:none;">
+				<div class="admin-header">
+					<span class="admin-badge">ADMIN — THOUGHTS</span>
+				</div>
+				<div class="admin-fields">
+					<select class="terminal-input" id="post-type">
+						<option value="INSIGHT">💡 Insight</option>
+						<option value="EXPLOIT">🔴 Exploit</option>
+						<option value="LEARNING">📚 Learning</option>
+						<option value="TOOL TIP">🛠 Tool Tip</option>
+						<option value="RANT">⚡ Rant</option>
+					</select>
+					<input class="terminal-input" id="post-title" type="text" placeholder="Post Title" autocomplete="off" />
+					<textarea class="terminal-input" id="post-body" rows="5" placeholder="What's on your mind?"></textarea>
+					<button class="admin-submit-btn" onclick="publishPost()">+ Publish Post</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ========== ROADMAP SECTION ========== -->
+		<section class="section" id="roadmap">
+			<div class="section-header reveal-up">
+				<span class="section-tag">05 — LEARNING PATH</span>
+				<h2 class="section-title">Security Analyst Roadmap</h2>
+			</div>
+
+			<div class="roadmap-timeline">
+				<div class="timeline-line"></div>
+
+				<div class="timeline-node reveal-left">
+					<div class="timeline-marker">
+						<div class="marker-dot completed"></div>
+						<div class="marker-line"></div>
+					</div>
+					<div class="timeline-card">
+						<div class="timeline-phase">Phase 01</div>
+						<h3 class="timeline-title">Networking Fundamentals</h3>
+						<ul class="timeline-list">
+							<li>OSI &amp; TCP/IP Protocol Suite</li>
+							<li>Network Traffic Analysis — Wireshark</li>
+							<li>Subnetting, DHCP, ARP, DNS</li>
+						</ul>
+						<div class="timeline-status completed-badge">Completed</div>
+					</div>
+				</div>
+
+				<div class="timeline-node reveal-right">
+					<div class="timeline-marker">
+						<div class="marker-dot completed"></div>
+						<div class="marker-line"></div>
+					</div>
+					<div class="timeline-card">
+						<div class="timeline-phase">Phase 02</div>
+						<h3 class="timeline-title">Linux Administration</h3>
+						<ul class="timeline-list">
+							<li>Kernel Security &amp; Hardening</li>
+							<li>Bash Scripting for Automation</li>
+							<li>File Permissions &amp; User Management</li>
+						</ul>
+						<div class="timeline-status completed-badge">Completed</div>
+					</div>
+				</div>
+
+				<div class="timeline-node reveal-left">
+					<div class="timeline-marker">
+						<div class="marker-dot active"></div>
+						<div class="marker-line"></div>
+					</div>
+					<div class="timeline-card active-card">
+						<div class="timeline-phase">Phase 03</div>
+						<h3 class="timeline-title">Security Operations</h3>
+						<ul class="timeline-list">
+							<li>SIEM / SOC Methodologies</li>
+							<li>Incident Response Protocols</li>
+							<li>Threat Intelligence &amp; IOC Analysis</li>
+						</ul>
+						<div class="timeline-status active-badge">In Progress</div>
+					</div>
+				</div>
+
+				<div class="timeline-node reveal-right">
+					<div class="timeline-marker">
+						<div class="marker-dot upcoming"></div>
+					</div>
+					<div class="timeline-card upcoming-card">
+						<div class="timeline-phase">Phase 04</div>
+						<h3 class="timeline-title">Advanced Red Teaming</h3>
+						<ul class="timeline-list">
+							<li>C2 Frameworks &amp; Evasion</li>
+							<li>Active Directory Attacks</li>
+							<li>Bug Bounty Hunting</li>
+						</ul>
+						<div class="timeline-status upcoming-badge">Upcoming</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- ========== FOOTER ========== -->
+	<footer class="footer" id="contact">
+		<div class="footer-glow"></div>
+		<div class="footer-content">
+			<div class="footer-cta">
+				<h2 class="footer-heading">Ready to collaborate?</h2>
+				<p class="footer-sub">Available for Red Teaming roles &amp; Secure Development projects.</p>
+				<div class="footer-contact-row">
+					<button class="copy-email-btn copy-trigger" data-copy="krpriyesh80@gmail.com">
+						krpriyesh80@gmail.com — Copy
+					</button>
+				</div>
+			</div>
+
+			<div class="footer-links">
+				<a href="https://github.com/priyeshkr18" target="_blank" class="footer-link">GitHub</a>
+				<a href="https://www.linkedin.com/in/priyesh-choudhary-581a31283" target="_blank"
+					class="footer-link">LinkedIn</a>
+				<a href="https://tryhackme.com/p/Priyesh" target="_blank" class="footer-link">TryHackMe</a>
+				<a href="https://x.com/Priyeshkr18" target="_blank" class="footer-link">X / Twitter</a>
+			</div>
+
+			<div class="footer-bottom">
+				<span class="footer-brand">PRIYESH<span class="dot">.</span>SEC</span>
+				<span class="footer-copy">© 2025 Priyesh Choudhary. All Rights Reserved.</span>
+			</div>
+		</div>
+	</footer>
+
+	<!-- ========== MODALS ========== -->
+	<!-- Admin Terminal Notification -->
+	<div id="admin-notify" class="admin-notify" style="display:none;">
+		<div class="notify-inner">
+			<span class="notify-icon">🔐</span>
+			<span id="notify-text">ACCESS GRANTED</span>
+		</div>
+	</div>
+
+	<!-- Toast -->
+	<div id="toast-container" class="toast-container"></div>
+
+	<!-- Connect Modal -->
+	<div class="modal-backdrop" id="modal">
+		<div class="modal" role="dialog" aria-modal="true">
+			<h3 class="modal-title">Get in Touch</h3>
+			<p class="modal-desc">Direct professional inquiries to my email.</p>
+			<div class="modal-email-box">
+				<span class="modal-email">krpriyesh80@gmail.com</span>
+				<button class="copy-trigger modal-copy-btn" data-copy="krpriyesh80@gmail.com">Copy Address</button>
+			</div>
+			<button class="modal-close-btn" id="modal-close">Close</button>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+
+</html>
